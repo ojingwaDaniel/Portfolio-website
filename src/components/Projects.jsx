@@ -20,6 +20,7 @@ import gracieesFoodstuff from "../assets/graciees-foodstuff.png";
 import jobBoard from "../assets/job-board.png";
 import errandmate from "../assets/errandmate.png";
 import foodWeb from "../assets/food.png";
+import giftmi from "../assets/giftmi.png";
 import TstarStore from "../assets/TstarStore.png"
 import itSupport1 from "../assets/it-support-1.jpeg";
 import itSupport2 from "../assets/it-support-2.jpeg";
@@ -53,6 +54,19 @@ const Projects = () => {
       category: "fullstack",
       github: "https://github.com/ojingwaDaniel/Job-Board",
     },
+    
+    {
+      id: 15,
+      title: "Giftmi – Full-Stack Gifting Marketplace",
+      description:
+        "A full-stack multi-vendor gifting marketplace connecting customers with sellers across Nigeria. Built with dedicated customer, seller, and admin dashboards, the platform supports gift and experience listings, seller management, secure payments through Paystack, order tracking, and delivery confirmation workflows, providing a seamless gifting experience.",
+      tags: ["Laravel", "Vue.js", "MySQL", "Tailwind CSS", "Paystack"],
+      image: giftmi,
+      category: "fullstack",
+      github: "https://github.com/ojingwaDaniel/giftmi",
+      live: "https://giftmi.ethiodeploy.app",
+    },
+    
     {
       id: 14,
       title: "T.STAR Store – Full-Stack E-commerce Platform",
