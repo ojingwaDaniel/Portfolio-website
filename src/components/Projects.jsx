@@ -124,7 +124,7 @@ const Projects = () => {
       image: errandmate,
       category: "frontend",
       github: "https://github.com/...",
-      live: "https://errandmate.netlify.app/",
+      live: "https://errandmate.org",
     },
 
     {
