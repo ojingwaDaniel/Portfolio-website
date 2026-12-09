@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from './App';
+import Experience from './components/Experience';
 
 beforeAll(() => {
   window.matchMedia = query => ({
@@ -44,6 +45,11 @@ test('renders the portfolio and filters real projects', async () => {
   await waitFor(() => expect(screen.queryByRole('heading', { name: 'Invoice Payment System' })).not.toBeInTheDocument());
 }, 15000);
 
+test('shows the QA contract and downloads the current PDF', () => {
+  render(<Experience />);
+  expect(screen.getByRole('heading', { name: 'Quality Assurance Tester (Contract)' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Download CV' })).toHaveAttribute('href', '/Ojingwa_Daniel_Nmesoma_CV.pdf');
+});
 test('switches theme and persists the explicit preference', async () => {
   render(<App />);
   fireEvent.click(await screen.findByRole('button', { name: 'Switch to light theme' }, { timeout: 5000 }));

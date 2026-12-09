@@ -31,7 +31,7 @@ npm run build
 - `src/data/experience.js` holds roles and certifications.
 - `src/components/` contains each section. `src/ui/` contains shared components, and `src/hooks/` contains navigation and theme behavior.
 - `src/theme.css` defines design tokens and `src/index.css` applies the responsive styles. `public/index.html` holds search and social metadata.
-- `public/Ojingwa_Daniel_Nmesoma_CV.docx` is the downloadable CV. Keep this filename when replacing it.
+- `public/Ojingwa_Daniel_Nmesoma_CV.pdf` is the downloadable CV. Keep this filename when replacing it.
 - `src/assets/` contains originals. After adding an image, install Pillow and run `python scripts/prepare-images.py`, then commit the generated WebP files.
 
 ## Contact delivery

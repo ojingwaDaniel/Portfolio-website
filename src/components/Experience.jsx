@@ -11,7 +11,7 @@ export default function Experience() {
           {experiences.map((role, index) => <Reveal as="li" key={role.role} delay={index * 0.05}>
             <span className="timeline-point"><Briefcase size={16} aria-hidden="true" /></span>
             <div className="timeline-card panel">
-              <div className="timeline-meta mono"><span>{role.period}</span><span><MapPin size={14} aria-hidden="true" />{role.location}</span></div>
+              <div className="timeline-meta mono"><span>{role.period}</span>{role.location && <span><MapPin size={14} aria-hidden="true" />{role.location}</span>}</div>
               <h3>{role.role}</h3>
               <p className="company">{role.company}</p>
               <p>{role.description}</p>

@@ -1,5 +1,13 @@
 export const experiences = [
   {
+    company: 'Turance Technologies (client: 3hJobs, 3H Technology Limited)',
+    role: 'Quality Assurance Tester (Contract)',
+    period: 'Sep 2026 - Present',
+    description:
+      'Test the 3hJobs web app, Flutter mobile app, Laravel API, and admin dashboard end to end. Run functional, API, and regression tests for each release, covering authentication, job discovery, bookings, payments and escrow, messaging, and admin workflows. Document defects and findings in release reports and support user acceptance testing.',
+    achievements: ['End-to-End QA', 'API Testing', 'Regression Testing', 'UAT', 'Defect Reporting'],
+  },
+  {
     company: 'Ghub Technology Limited',
     role: 'Project Manager',
     period: '2025 - Present',

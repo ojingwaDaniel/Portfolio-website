@@ -13,7 +13,7 @@ export const profile = {
   motto: 'Write once, maintain forever',
   interests: ['Open Source', 'Tech Writing', 'UI/UX Design', 'AI & ML', 'Cloud Computing'],
   highlights: ['Full-Stack Architecture Design', 'API Development & Integration', 'Performance Optimization', 'Team Collaboration & Mentoring'],
-  resume: process.env.PUBLIC_URL + '/Ojingwa_Daniel_Nmesoma_CV.docx',
+  resume: process.env.PUBLIC_URL + '/Ojingwa_Daniel_Nmesoma_CV.pdf',
   contact: [
     { label: 'Email', value: 'ojingwadanny@gmail.com', href: 'mailto:ojingwadanny@gmail.com' },
     { label: 'Phone', value: '+234 810 133 8296', href: 'tel:+2348101338296' },
