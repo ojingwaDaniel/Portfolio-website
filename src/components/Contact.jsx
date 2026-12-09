@@ -52,7 +52,7 @@ export default function Contact() {
     <Section id="contact" title="Let’s build together" className="contact-section">
       <div className="contact-grid">
         <Reveal className="contact-info">
-          <p>Have a project in mind? Tell me what you’re building and where you could use a hand.</p>
+          <p>Tell me what you’re building, what you need tested, or where your team could use technical support.</p>
           <address>{profile.contact.map(({ label, value, href }, index) => {
             const Icon = icons[index];
             return <a href={href} key={label} {...(label === 'Location' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>

@@ -1,18 +1,18 @@
 export const profile = {
   name: 'Ojingwa Daniel Nmesoma',
   shortName: 'Ojingwa Daniel',
-  role: 'Full-Stack Developer & IT Specialist',
+  role: 'Software Developer',
   location: 'Abuja, Nigeria',
   available: 'Available for work',
-  intro: 'I build high-performance web and mobile applications with modern technology, with a focus on seamless user experiences and scalable systems.',
+  intro: 'I build and test software end to end, from web and mobile interfaces to APIs, databases, and the systems behind them.',
   bio: [
-    'I’m a Full-Stack Developer and IT Specialist with over 5 years of experience building high-performance web and mobile applications. My journey in tech started with a curiosity for how things work, which evolved into a passion for creating elegant solutions to complex problems.',
-    'I specialize in the Laravel ecosystem for robust backends and React for dynamic frontends. I believe in writing clean, maintainable code and continuously learning new technologies to stay at the forefront of web development.',
+    'I’m a software developer based in Abuja, Nigeria. I’ve built marketplaces, payment platforms, and business websites, and worked across mobile apps, APIs, and admin tools.',
+    'My work also includes software testing, project delivery, and hands-on IT support. I choose tools based on the product and the team, and I care about software that is easy to use, test, and maintain.',
   ],
-  philosophy: 'Code is poetry in motion. Every line tells a story, every function solves a puzzle. I strive to write code that works flawlessly and inspires those who read it.',
-  motto: 'Write once, maintain forever',
+  philosophy: 'Good software makes the next change easier. I aim to keep interfaces clear, test important workflows, and leave code that another developer can pick up.',
+  motto: 'Build for the people who use and maintain it',
   interests: ['Open Source', 'Tech Writing', 'UI/UX Design', 'AI & ML', 'Cloud Computing'],
-  highlights: ['Full-Stack Architecture Design', 'API Development & Integration', 'Performance Optimization', 'Team Collaboration & Mentoring'],
+  highlights: ['Software design and development', 'APIs and data integration', 'Performance and quality assurance', 'Team collaboration and mentoring'],
   resume: process.env.PUBLIC_URL + '/Ojingwa_Daniel_Nmesoma_CV.pdf',
   contact: [
     { label: 'Email', value: 'ojingwadanny@gmail.com', href: 'mailto:ojingwadanny@gmail.com' },
@@ -37,7 +37,7 @@ export const navigation = [
 ];
 
 export const services = [
-  { title: 'Web application development', description: 'Responsive React interfaces and Laravel backends, from MVPs to dashboards, marketplaces, and business websites.' },
-  { title: 'APIs and integrations', description: 'REST APIs, database design, and integrations such as Paystack payments and WhatsApp ordering.' },
-  { title: 'On-site IT and event support', description: 'Network setup, audio-visual systems, device configuration, and troubleshooting during live events.' },
+  { title: 'Software development', description: 'Build and test web and mobile software, including marketplaces, dashboards, and business tools.' },
+  { title: 'APIs and integrations', description: 'Design APIs and databases, and connect workflows such as payments, order tracking, and messaging.' },
+  { title: 'On-site IT and event support', description: 'Set up networks, audio-visual equipment, and devices, and troubleshoot technical issues during live events.' },
 ];

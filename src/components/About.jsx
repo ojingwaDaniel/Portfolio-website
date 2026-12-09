@@ -13,7 +13,7 @@ export default function About() {
         </Reveal>
         <Reveal className="panel philosophy" delay={0.08}>
           <Quote size={28} aria-hidden="true" />
-          <h3>My philosophy</h3>
+          <h3>How I work</h3>
           <blockquote>{profile.philosophy}</blockquote>
           <p className="mono">{profile.motto}</p>
           <Tags items={profile.interests} label="Interests" />

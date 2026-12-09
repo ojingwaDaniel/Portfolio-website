@@ -30,4 +30,4 @@ export const skillGroups = [
 ];
 
 export const tools = ['Next.js', 'Git & GitHub', 'Docker', 'Redis', 'WebSockets', 'Jest', 'Vite', 'Figma', 'AWS (EC2, S3)', 'Postman', 'Cloud Architecture'];
-export const ticker = ['React', 'Laravel', 'TypeScript', 'Next.js', 'React Native', 'PHP', 'MySQL', 'Docker', 'Tailwind CSS'];
+export const ticker = ['TypeScript', 'Node.js', 'Flutter', 'PostgreSQL', 'Vue.js', 'Docker', 'React', 'Laravel', 'Jest', 'AWS'];
