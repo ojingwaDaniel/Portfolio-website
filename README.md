@@ -1,70 +1,47 @@
-# Getting Started with Create React App
+# Ojingwa Daniel Nmesoma · Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React 19 portfolio built with Create React App. It includes a filterable work archive, lazy-loaded project details, an experience timeline, an accessible contact form, and persistent light and dark themes.
 
-## Available Scripts
+Lenis smooths wheel and anchor scrolling on fine-pointer devices. Native scrolling remains available on touch devices and when reduced motion is preferred.
 
-In the project directory, you can run:
+## Run locally
 
-### `npm start`
+Use Node.js 22 and npm.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```sh
+npm ci
+npm start
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Open `http://localhost:3000`. The form opens a prefilled email draft by default.
 
-### `npm test`
+## Checks and production build
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```sh
+npm run lint
+npm test -- --watchAll=false --runInBand
+npm run build
+```
 
-### `npm run build`
+## Edit the portfolio
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- `src/data/profile.js` holds the bio, social links, contact details, navigation, and services.
+- `src/data/skills.js` holds technology groups, self-assessed proficiency levels, and tools.
+- `src/data/projects.js` holds project descriptions, screenshots, categories, and links. Screenshot names match source filenames without extensions. Optional `role` and `results` fields fill in each project detail view.
+- `src/data/experience.js` holds roles and certifications.
+- `src/components/` contains each section. `src/ui/` contains shared components, and `src/hooks/` contains navigation and theme behavior.
+- `src/theme.css` defines design tokens and `src/index.css` applies the responsive styles. `public/index.html` holds search and social metadata.
+- `public/Ojingwa_Daniel_Nmesoma_CV.docx` is the downloadable CV. Keep this filename when replacing it.
+- `src/assets/` contains originals. After adding an image, install Pillow and run `python scripts/prepare-images.py`, then commit the generated WebP files.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Contact delivery
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Copy `.env.example` to `.env.local` and supply the existing EmailJS service, template, and public key. The template receives `name`, `email`, `subject`, and `message`. Keep private credentials out of CRA variables because all included `REACT_APP_*` values are browser-facing. Configure the allowed origins in EmailJS and verify delivery from the production domain.
 
-### `npm run eject`
+## Deploy
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Set `REACT_APP_SITE_URL` to the final HTTPS portfolio URL. The build uses it for canonical metadata, absolute social image URLs, and the sitemap.
+2. Set the EmailJS variables on the host for direct browser submission.
+3. Build with `npm run build` and publish `build/`. Netlify can use the included `_redirects` file. On other hosts, configure the generated `404.html` as the custom error document and return HTTP 404 for missing paths.
+4. For a subdirectory deployment, set CRA’s `PUBLIC_URL` to the matching base path at build time.
+5. Smoke-test the CV link, direct hash links, missing routes, and contact delivery on the deployed URL.

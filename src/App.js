@@ -1,46 +1,40 @@
-import React, { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import About from './components/About';
-import Skills from './components/Skills';
+import { Component, lazy, Suspense } from 'react';
+import { LazyMotion, domMax, MotionConfig } from 'framer-motion';
+import { Button, Container } from './ui';
 
-function App() {
-  const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem('darkMode') === 'true' || 
-      (window.matchMedia('(prefers-color-scheme: dark)').matches && localStorage.getItem('darkMode') !== 'false');
-  });
+const Home = lazy(() => import('./pages/Home'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const basePath = new URL((process.env.PUBLIC_URL || '') + '/', window.location.origin).pathname.replace(/\/$/, '');
 
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    localStorage.setItem('darkMode', darkMode);
-  }, [darkMode]);
-
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-  };
-
-  return (
-    <div className="min-h-screen bg-white dark:bg-dark-900 transition-colors duration-300">
-      <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-      <main>
-        <Hero />
-        <About/>
-        <Skills/>
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
-  );
+function Loading() {
+  return <div className="system-page"><Container>
+    <div className="loading-status mono" role="status"><span className="status-dot" />Loading portfolio…</div>
+  </Container></div>;
 }
 
-export default App;
+class ErrorBoundary extends Component {
+  state = { error: false };
+
+  static getDerivedStateFromError() { return { error: true }; }
+
+  render() {
+    if (!this.state.error) return this.props.children;
+    return <main className="system-page"><Container>
+      <h1>Something went wrong.</h1>
+      <p>Reload the page to try again.</p>
+      <Button onClick={() => window.location.reload()}>Reload page</Button>
+    </Container></main>;
+  }
+}
+
+export default function App() {
+  const path = window.location.pathname.replace(/\/$/, '');
+  const isHome = path === basePath || path === basePath + '/index.html';
+  return <ErrorBoundary>
+    <LazyMotion features={domMax} strict>
+      <MotionConfig reducedMotion="user">
+        <Suspense fallback={<Loading />}>{isHome ? <Home /> : <NotFound />}</Suspense>
+      </MotionConfig>
+    </LazyMotion>
+  </ErrorBoundary>;
+}
