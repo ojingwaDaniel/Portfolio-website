@@ -35,7 +35,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, category, feature
         {!reduced && <m.span className="project-spotlight" aria-hidden="true" style={{ x: spotlightX, y: spotlightY }} />}
         <div className="project-frame">
           <div className="project-browser" aria-hidden="true"><i /><i /><i /></div>
-          <div className={'project-image' + (imageReady ? '' : ' is-loading')}>
+          <div className={'project-image' + (project.category === 'it-support' ? ' project-image--photo' : '') + (imageReady ? '' : ' is-loading')}>
             {imageFailed ? <span className="project-image-error">Preview unavailable</span> :
               <Photo name={project.image} alt="" width={project.imageSize[0]} height={project.imageSize[1]}
                 sizes={featured ? '(max-width: 619px) calc(100vw - 34px), (max-width: 1099px) 46vw, 610px' : '(max-width: 619px) calc(100vw - 34px), (max-width: 1099px) 46vw, 305px'}
