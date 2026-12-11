@@ -5,6 +5,7 @@ export const skillGroups = [
       { name: 'HTML5 & CSS3', level: 95 },
       { name: 'JavaScript (ES6+)', level: 90 },
       { name: 'React JS', level: 92 },
+      { name: 'Vue.js' },
       { name: 'Tailwind CSS', level: 88 },
     ],
   },

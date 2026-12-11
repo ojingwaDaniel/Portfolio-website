@@ -4,7 +4,7 @@ import { Reveal, Section, Tags } from '../ui';
 
 const categoryIcons = [Layout, Server, Smartphone];
 const technologyIcons = [
-  [FileCode, Braces, Code2, Layout],
+  [FileCode, Braces, Code2, Code2, Layout],
   [Braces, Gem, Server, Cable],
   [Smartphone, Smartphone, Database, Database, Database],
 ];
